@@ -1,4 +1,4 @@
-# MD Helper — VS Code Extension
+# Markdown Helper — VS Code Extension
 
 AI-invocable tools for common markdown editing tasks in VS Code. Each tool accepts a filename as input and operates on that file directly, rather than being restricted to the active document selection.
 

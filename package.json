@@ -1,6 +1,6 @@
 {
   "name": "md-helper",
-  "displayName": "MD Helper",
+  "displayName": "Markdown Helper",
   "description": "AI-invocable tools for common markdown editing tasks",
   "version": "0.1.0",
   "publisher": "mdhelper",
@@ -30,7 +30,7 @@
   "contributes": {
     "commands": [],
     "configuration": {
-      "title": "MD Helper",
+      "title": "Markdown Helper",
       "properties": {
         "md-helper.openFilesAfterEdit": {
           "type": "boolean",
@@ -45,7 +45,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Renumber Headings",
+        "displayName": "Markdown Helper: Renumber Headings",
         "modelDescription": "Renumber all headings in a markdown file to restore sequential order per parent heading. H1s become 1,2,3...; H2s under each H1 restart at 1,2,3...",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdHeadingRenumber",
@@ -68,7 +68,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Format Tables",
+        "displayName": "Markdown Helper: Format Tables",
         "modelDescription": "Align and format table columns in a markdown file for readability. Preserves cell content; only modifies whitespace alignment.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdTableFormat",
@@ -91,7 +91,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Validate Links",
+        "displayName": "Markdown Helper: Validate Links",
         "modelDescription": "Check internal links (anchors, relative paths) within a markdown file. Reports issues without modifying source.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdLinkValidate",
@@ -114,7 +114,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Toggle Task List Item",
+        "displayName": "Markdown Helper: Toggle Task List Item",
         "modelDescription": "Toggle task list item completion state at a specified line or across the entire document. Lines inside code blocks are skipped.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdTasklistToggle",
@@ -141,7 +141,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Promote Heading",
+        "displayName": "Markdown Helper: Promote Heading",
         "modelDescription": "Promote heading level (remove one leading #) at a specified line number.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdHeadingPromote",
@@ -169,7 +169,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Demote Heading",
+        "displayName": "Markdown Helper: Demote Heading",
         "modelDescription": "Demote heading level (add one leading #) at a specified line number.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdHeadingDemote",
@@ -197,7 +197,7 @@
         "tags": [
           "markdown"
         ],
-        "displayName": "MD Helper: Insert Table",
+        "displayName": "Markdown Helper: Insert Table",
         "modelDescription": "Insert a new markdown table with configurable rows and columns at an optional position. Defaults to appending at end of file.",
         "canBeReferencedInPrompt": true,
         "toolReferenceName": "mdInsertTable",
