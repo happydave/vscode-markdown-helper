@@ -1,0 +1,251 @@
+{
+  "name": "md-helper",
+  "displayName": "MD Helper",
+  "description": "AI-invocable tools for common markdown editing tasks",
+  "version": "0.1.0",
+  "publisher": "mdhelper",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/happydave/md-helper"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "tools",
+    "ai",
+    "copilot",
+    "editing"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [],
+    "configuration": {
+      "title": "MD Helper",
+      "properties": {
+        "md-helper.openFilesAfterEdit": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open edited files in editor tabs after operations"
+        }
+      }
+    },
+    "languageModelTools": [
+      {
+        "name": "md-heading-renumber",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Renumber Headings",
+        "modelDescription": "Renumber all headings in a markdown file to restore sequential order per parent heading. H1s become 1,2,3...; H2s under each H1 restart at 1,2,3...",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdHeadingRenumber",
+        "icon": "$(list-ordered)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      },
+      {
+        "name": "md-table-format",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Format Tables",
+        "modelDescription": "Align and format table columns in a markdown file for readability. Preserves cell content; only modifies whitespace alignment.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdTableFormat",
+        "icon": "$(symbol-array)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      },
+      {
+        "name": "md-link-validate",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Validate Links",
+        "modelDescription": "Check internal links (anchors, relative paths) within a markdown file. Reports issues without modifying source.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdLinkValidate",
+        "icon": "$(link)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      },
+      {
+        "name": "md-tasklist-toggle",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Toggle Task List Item",
+        "modelDescription": "Toggle task list item completion state at a specified line or across the entire document. Lines inside code blocks are skipped.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdTasklistToggle",
+        "icon": "$(check)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            },
+            "lineNumber": {
+              "type": "number",
+              "description": "Optional 1-indexed line number for single-item toggle"
+            }
+          },
+          "required": [
+            "filename"
+          ]
+        }
+      },
+      {
+        "name": "md-heading-promote",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Promote Heading",
+        "modelDescription": "Promote heading level (remove one leading #) at a specified line number.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdHeadingPromote",
+        "icon": "$(fold-up)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            },
+            "lineNumber": {
+              "type": "number",
+              "description": "1-indexed line number of the heading to promote"
+            }
+          },
+          "required": [
+            "filename",
+            "lineNumber"
+          ]
+        }
+      },
+      {
+        "name": "md-heading-demote",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Demote Heading",
+        "modelDescription": "Demote heading level (add one leading #) at a specified line number.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdHeadingDemote",
+        "icon": "$(fold-down)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            },
+            "lineNumber": {
+              "type": "number",
+              "description": "1-indexed line number of the heading to demote"
+            }
+          },
+          "required": [
+            "filename",
+            "lineNumber"
+          ]
+        }
+      },
+      {
+        "name": "md-insert-table",
+        "tags": [
+          "markdown"
+        ],
+        "displayName": "MD Helper: Insert Table",
+        "modelDescription": "Insert a new markdown table with configurable rows and columns at an optional position. Defaults to appending at end of file.",
+        "canBeReferencedInPrompt": true,
+        "toolReferenceName": "mdInsertTable",
+        "icon": "$(add)",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string",
+              "description": "Path to the target markdown file, relative to workspace root"
+            },
+            "rows": {
+              "type": "number",
+              "description": "Number of data rows in the table (minimum 1)"
+            },
+            "columns": {
+              "type": "number",
+              "description": "Number of columns in the table (minimum 1)"
+            },
+            "position": {
+              "type": "number",
+              "description": "Optional 1-indexed line number to insert at"
+            },
+            "hasHeader": {
+              "type": "boolean",
+              "description": "Whether to include a header row with placeholder names"
+            }
+          },
+          "required": [
+            "filename",
+            "rows",
+            "columns"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.0",
+    "@types/jest": "^29.5.12",
+    "typescript": "^5.3.3",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2"
+  }
+}

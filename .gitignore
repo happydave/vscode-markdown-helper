@@ -1,0 +1,16 @@
+# Build output
+dist/
+out/
+
+# Dependencies
+node_modules/
+
+# Packaged extension
+*.vsix
+
+# Test artifacts
+.vscode-test/
+coverage/
+
+# Environment
+.env
